@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BJ Пиццерия — Улаанбаатар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070707;
+  --s1:#0e0e0e;
+  --s2:#131313;
+  --s3:#181818;
+  --brd:rgba(255,255,255,0.06);
+  --gold:#C9A84C;
+  --gold2:rgba(201,168,76,0.6);
+  --gold3:rgba(201,168,76,0.12);
+  --txt:#F0F0F0;
+  --txt2:rgba(240,240,240,0.52);
+  --txt3:rgba(240,240,240,0.25);
+  --fd:'Cormorant Garamond','Times New Roman',serif;
+  --fb:'DM Sans',-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  opacity:.45;mix-blend-mode:overlay}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between;transition:background .5s,padding .4s,border-color .5s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(7,7,7,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:var(--brd);padding:.9rem 3.5rem}
+.logo{font-family:var(--fd);font-size:1.75rem;font-weight:600;color:var(--txt);text-decoration:none;letter-spacing:.04em;line-height:1}
+.logo span{color:var(--gold)}
+.nl{display:flex;gap:2.8rem;list-style:none}
+.nl a{font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--txt2);text-decoration:none;position:relative;transition:color .25s}
+.nl a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.nl a:hover{color:var(--txt)}
+.nl a:hover::after{transform:scaleX(1);transform-origin:left}
+.nl .cta{color:var(--gold)!important;border:1px solid rgba(201,168,76,.3);padding:.4rem 1.3rem}
+.nl .cta::after{display:none!important}
+.nl .cta:hover{background:rgba(201,168,76,.07)!important;border-color:var(--gold)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--txt);transition:all .3s}
+.mnav{display:none;position:fixed;inset:0;background:var(--bg);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:3rem}
+.mnav.open{display:flex}
+.mnav a{font-family:var(--fd);font-size:3rem;font-weight:400;color:var(--txt);text-decoration:none;transition:color .2s}
+.mnav a:hover{color:var(--gold)}
+.mnav-x{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--txt2);font-size:1.8rem;cursor:pointer;line-height:1}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3.5rem;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 75% at 75% 50%,rgba(201,168,76,.045) 0%,transparent 58%),
+             radial-gradient(ellipse 40% 50% at 15% 80%,rgba(201,168,76,.03) 0%,transparent 50%);
+  pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:0;left:3.5rem;right:3.5rem;height:1px;background:var(--brd)}
+.hc{position:relative;z-index:2;padding:9rem 0 5rem}
+.h-badge{display:inline-flex;align-items:center;gap:.75rem;font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:2.2rem;opacity:0;transform:translateY(16px)}
+.h-badge::before{content:'';display:block;width:30px;height:1px;background:var(--gold);opacity:.7}
+.h-title{font-family:var(--fd);font-size:clamp(3.4rem,6.5vw,6.5rem);font-weight:600;line-height:.92;color:var(--txt);margin-bottom:1.8rem;opacity:0;transform:translateY(20px)}
+.h-title em{font-style:italic;color:var(--gold)}
+.h-sub{font-size:1rem;font-weight:300;line-height:1.95;color:var(--txt2);max-width:380px;margin-bottom:2.8rem;opacity:0;transform:translateY(16px)}
+.h-act{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;opacity:0;transform:translateY(16px)}
+.btn-p{background:var(--gold);color:var(--bg);font-family:var(--fb);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:1rem 2.5rem;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .3s,transform .2s}
+.btn-p:hover{background:#D4B85C;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--txt);font-family:var(--fb);font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;padding:1rem 2.5rem;border:1px solid var(--brd);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .3s}
+.btn-o:hover{border-color:rgba(240,240,240,.3)}
+.h-stats{display:flex;gap:3.5rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--brd);opacity:0;transform:translateY(16px)}
+.st-n{font-family:var(--fd);font-size:2.2rem;font-weight:600;color:var(--gold);line-height:1}
+.st-l{font-size:.58rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--txt3);margin-top:.4rem}
+
+/* Pizza image hero */
+.hv{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:4rem 0}
+.cwrap{position:relative;width:640px;height:640px;transform-style:preserve-3d;will-change:transform;transition:transform 0.05s linear}
+.cwrap::before{content:'';position:absolute;inset:-80px;background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 65%);border-radius:50%;pointer-events:none;animation:glowpulse 4s ease-in-out infinite}
+.cwrap::after{content:'';position:absolute;inset:-150px;background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 60%);border-radius:50%;pointer-events:none;animation:glowpulse 7s ease-in-out infinite reverse}
+@keyframes glowpulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes pizzaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.pizza-spinner{width:100%;height:100%;border-radius:50%;overflow:hidden;animation:pizzaSpin 80s linear infinite, pizzaFloat 5.5s ease-in-out infinite;box-shadow:0 30px 100px rgba(0,0,0,.85),0 0 0 1px rgba(201,168,76,.1),0 0 60px rgba(201,168,76,.06),inset 0 0 40px rgba(0,0,0,.4)}
+@keyframes pizzaSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#pizza-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.pizza-ring-dec{position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(201,168,76,.12);animation:pizzaSpin 120s linear infinite reverse;pointer-events:none}
+.pizza-ring-dec::before{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(201,168,76,.06)}
+.pl{position:absolute;font-family:var(--fd);font-size:.9rem;font-style:italic;color:rgba(240,240,240,.2);white-space:nowrap;letter-spacing:.06em;pointer-events:none}
+
+/* ── MARQUEE ── */
+.mqs{background:var(--s1);padding:.78rem 0;overflow:hidden;white-space:nowrap;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd)}
+.mqt{display:inline-block;animation:mq 32s linear infinite}
+.mqt span{font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:0 2.5rem}
+.mqt .dot{color:var(--txt3);margin:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION COMMONS ── */
+.s-tag{display:inline-flex;align-items:center;gap:.7rem;font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.s-tag::before{content:'';display:block;width:22px;height:1px;background:var(--gold);opacity:.55}
+.s-ttl{font-family:var(--fd);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:600;line-height:1.08;color:var(--txt)}
+.s-ttl em{font-style:italic;color:var(--gold)}
+.s-desc{font-size:1rem;font-weight:300;line-height:2;color:var(--txt2);max-width:520px;margin-top:.8rem}
+
+/* ── MENU ── */
+#menu{padding:7rem 3.5rem;background:var(--bg)}
+.m-hdr{margin-bottom:3.5rem}
+.m-tabs{display:flex;margin-bottom:3rem;border-bottom:1px solid var(--brd)}
+.m-tab{font-family:var(--fb);font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);padding:.85rem 2rem;cursor:pointer;border:none;background:none;border-bottom:1px solid transparent;margin-bottom:-1px;transition:all .25s}
+.m-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.m-tab:hover{color:var(--txt2)}
+.m-panel{display:none}
+.m-panel.active{display:block}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1px;background:var(--brd)}
+.mc{background:var(--s2);padding:2rem;transition:background .3s;position:relative;overflow:hidden;cursor:default}
+.mc:hover{background:var(--s3)}
+.mc::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height .4s ease}
+.mc:hover::before{height:100%}
+.mc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.55rem;gap:1rem}
+.mc-name{font-family:var(--fd);font-size:1.32rem;font-weight:600;color:var(--txt);line-height:1.15}
+.mc-price{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.mc-desc{font-size:1rem;font-weight:300;line-height:1.78;color:var(--txt2)}
+.mc-tag{display:inline-block;margin-top:.8rem;font-size:.56rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.28);padding:.2rem .65rem}
+.sz{display:flex;gap:.45rem;margin-top:.8rem;flex-wrap:wrap}
+.sz-btn{font-family:var(--fb);font-size:.6rem;font-weight:500;letter-spacing:.07em;color:var(--txt2);border:1px solid var(--brd);background:none;padding:.22rem .65rem;cursor:pointer;transition:all .2s}
+.sz-btn:hover,.sz-btn.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+
+/* ── ABOUT ── */
+#about{padding:7rem 3.5rem;background:var(--s1);display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd)}
+.av{position:relative}
+.af{width:100%;aspect-ratio:4/5;background:var(--s2);position:relative;overflow:hidden;border:1px solid var(--brd)}
+.af::before{content:'';position:absolute;top:20px;left:20px;right:20px;bottom:20px;border:1px solid rgba(201,168,76,.1)}
+.af::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%)}
+.ay{position:absolute;bottom:-1rem;right:-1rem;font-family:var(--fd);font-size:8rem;font-weight:700;color:rgba(201,168,76,.045);line-height:1;user-select:none;letter-spacing:-.02em}
+.al{position:absolute;top:-1.5rem;left:0;width:55px;height:1px;background:var(--gold)}
+.a-cnt .s-ttl{color:var(--txt)}
+.a-txt{font-size:1rem;font-weight:300;line-height:2.1;color:var(--txt2);margin-top:1.5rem}
+.a-q{margin:2rem 0;padding:1.4rem 1.8rem;border-left:2px solid var(--gold);background:rgba(201,168,76,.03)}
+.a-q p{font-family:var(--fd);font-size:1.32rem;font-style:italic;color:var(--txt);line-height:1.55}
+.a-feats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.a-feat h4{font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--txt);margin:.3rem 0 .25rem}
+.a-feat p{font-size:.95rem;font-weight:300;color:var(--txt2);line-height:1.65}
+.a-feat-ic{font-size:1.35rem}
+
+/* ── ORDER ── */
+#order{padding:7rem 3.5rem;background:var(--bg)}
+.ow{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;max-width:1100px;margin:0 auto}
+.op{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.pi{display:flex;align-items:flex-start;gap:1.2rem}
+.pd{width:36px;height:36px;min-width:36px;border:1px solid rgba(201,168,76,.28);display:flex;align-items:center;justify-content:center;font-size:.82rem;margin-top:.1rem;color:var(--gold)}
+.pi h4{font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:.2rem}
+.pi p{font-size:.97rem;font-weight:300;line-height:1.65;color:var(--txt2)}
+.ofc{background:var(--s1);padding:2.5rem;border:1px solid var(--brd);position:relative}
+.ofc::before{content:'';position:absolute;top:-1px;left:0;width:55px;height:1px;background:var(--gold)}
+.f-ttl{font-family:var(--fd);font-size:1.7rem;font-weight:600;color:var(--txt);margin-bottom:.35rem}
+.f-sub{font-size:.95rem;font-weight:300;color:var(--txt2);margin-bottom:2rem}
+.fg{margin-bottom:1.2rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.58rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-bottom:.4rem}
+input,select,textarea{width:100%;font-family:var(--fb);font-size:1rem;color:var(--txt);background:var(--s2);border:1px solid var(--brd);padding:.75rem 1rem;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:rgba(201,168,76,.45)}
+input::placeholder,textarea::placeholder{color:var(--txt3)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-color:var(--s2);padding-right:2.5rem}
+select option{background:var(--s2);color:var(--txt)}
+textarea{resize:vertical;min-height:90px}
+.sub-btn{width:100%;background:var(--gold);color:var(--bg);font-family:var(--fb);font-size:.7rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;padding:1.1rem;border:none;cursor:pointer;transition:background .3s,transform .2s;margin-top:.8rem}
+.sub-btn:hover{background:#D4B85C;transform:translateY(-1px)}
+
+/* ── CONTACT ── */
+#contact{padding:7rem 3.5rem;background:var(--s1);border-top:1px solid var(--brd)}
+.cg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3.5rem;margin-top:3.5rem}
+.cm h3{font-family:var(--fd);font-size:1.8rem;font-weight:600;color:var(--txt);margin-bottom:1rem;line-height:1.2}
+.c-addr{font-size:1rem;font-weight:300;line-height:2.1;color:var(--txt2);margin-bottom:1.5rem}
+.c-ph{font-family:var(--fd);font-size:2.2rem;font-weight:600;color:var(--gold);text-decoration:none;display:block;margin-bottom:.5rem;transition:color .2s;letter-spacing:.02em}
+.c-ph:hover{color:#D4B85C}
+.c-em{font-size:.82rem;color:var(--txt2);text-decoration:none;border-bottom:1px solid var(--brd);padding-bottom:1px;transition:color .2s,border-color .2s}
+.c-em:hover{color:var(--gold);border-color:rgba(201,168,76,.35)}
+.cb h4{font-size:.58rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.cb h4::after{content:'';flex:1;height:1px;background:var(--brd)}
+.hl{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.hl li{display:flex;justify-content:space-between;font-size:1rem;color:var(--txt2);padding-bottom:.55rem;border-bottom:1px solid var(--brd)}
+.hl li:last-child{border-bottom:none}
+.hl .day{font-weight:500;color:var(--txt)}
+.mp{width:100%;aspect-ratio:21/6;background:var(--s2);position:relative;overflow:hidden;grid-column:1/-1;display:flex;align-items:center;justify-content:center;border:1px solid var(--brd);margin-top:.5rem}
+.mp::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(201,168,76,.025) 0,rgba(201,168,76,.025) 1px,transparent 1px,transparent 44px),
+             repeating-linear-gradient(90deg,rgba(201,168,76,.025) 0,rgba(201,168,76,.025) 1px,transparent 1px,transparent 44px)}
+.mp-dot{width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px rgba(201,168,76,.15),0 0 30px rgba(201,168,76,.25);animation:dpulse 2.5s ease-in-out infinite}
+@keyframes dpulse{0%,100%{box-shadow:0 0 0 4px rgba(201,168,76,.15),0 0 30px rgba(201,168,76,.25)}50%{box-shadow:0 0 0 12px rgba(201,168,76,.08),0 0 50px rgba(201,168,76,.4)}}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);padding:3.5rem 3.5rem 2rem;border-top:1px solid var(--brd)}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:2.5rem;border-bottom:1px solid var(--brd);flex-wrap:wrap;gap:2.5rem}
+.fb-brand{font-family:var(--fd);font-size:2rem;font-weight:600;color:var(--txt)}
+.fb-brand span{color:var(--gold)}
+.fb-tag{font-family:var(--fd);font-size:.85rem;font-style:italic;color:var(--txt3);margin-top:.4rem}
+.fl{display:flex;flex-direction:column;gap:.6rem}
+.fl h5{font-size:.58rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);margin-bottom:.3rem}
+.fl a{font-size:.8rem;font-weight:300;color:var(--txt2);text-decoration:none;transition:color .2s}
+.fl a:hover{color:var(--gold)}
+.fs{display:flex;flex-direction:column;gap:.85rem}
+.fs h5{font-size:.58rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3)}
+.sl{display:flex;gap:.7rem}
+.sla{width:36px;height:36px;border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .25s}
+.sla:hover{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4)}
+.sla svg{width:15px;height:15px;fill:var(--txt2);transition:fill .25s}
+.sla:hover svg{fill:var(--gold)}
+.fb-bot{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;flex-wrap:wrap;gap:.8rem}
+.fb-copy{font-size:.68rem;font-weight:300;color:var(--txt3)}
+.fb-bls{display:flex;gap:2rem}
+.fb-bls a{font-size:.68rem;color:var(--txt3);text-decoration:none;transition:color .2s}
+.fb-bls a:hover{color:var(--txt2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;padding:0 2.5rem;text-align:center}
+  .hc{padding:8rem 0 2rem}
+  .h-sub,.h-act,.h-stats{margin-left:auto;margin-right:auto;justify-content:center}
+  .h-sub{text-align:left}
+  .hv{padding:2rem 0 4.5rem}
+  .cwrap{width:420px;height:420px}
+  #about{grid-template-columns:1fr;gap:3.5rem;padding:5rem 2.5rem}
+  .av{display:none}
+  .ow{grid-template-columns:1fr;gap:3.5rem}
+  #menu,#order,#contact{padding:5rem 2.5rem}
+  .cg{grid-template-columns:1fr 1fr}
+  footer{padding:3rem 2.5rem 1.5rem}
+  #hero::after{left:2.5rem;right:2.5rem}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  nav.sc{padding:.75rem 1.5rem}
+  .nl{display:none}
+  .hbg{display:flex}
+  .h-title{font-size:3.2rem}
+  .cwrap{width:300px;height:300px}
+  .mg{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .a-feats{grid-template-columns:1fr}
+  footer{padding:2.5rem 1.5rem 1.5rem}
+  .ft{flex-direction:column}
+  .fb-bot{flex-direction:column;text-align:center}
+  #menu,#order,#contact,#about{padding-left:1.5rem;padding-right:1.5rem}
+  #hero{padding-left:1.5rem;padding-right:1.5rem}
+  .h-stats{gap:2rem}
+  #hero::after{left:1.5rem;right:1.5rem}
+  .ow{gap:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nb">
+  <a href="#hero" class="logo">BJ<span>●</span></a>
+  <ul class="nl">
+    <li><a href="#menu">Цэс</a></li>
+    <li><a href="#about">Бидний тухай</a></li>
+    <li><a href="#order">Захиалга</a></li>
+    <li><a href="#contact" class="cta">Холбоо барих</a></li>
+  </ul>
+  <button class="hbg" id="hbg" aria-label="Цэс нээх"><span></span><span></span><span></span></button>
+</nav>
+<div class="mnav" id="mn">
+  <button class="mnav-x" id="mnx">✕</button>
+  <a href="#menu" onclick="cm()">Цэс</a>
+  <a href="#about" onclick="cm()">Бидний тухай</a>
+  <a href="#order" onclick="cm()">Захиалга</a>
+  <a href="#contact" onclick="cm()">Холбоо барих</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hc">
+    <div class="h-badge" id="hbd">Улаанбаатарын шилдэг пицца</div>
+    <h1 class="h-title" id="htt">Жинхэнэ<br><em>Италийн</em><br>амт</h1>
+    <p class="h-sub" id="hsu">Баяржаргалын хайрт жороор бэлтгэсэн гар тогооны пицца. Шинэхэн орц, 450° зуух, бүрэн жинхэнэ амт — таны хүртэл.</p>
+    <div class="h-act" id="hac">
+      <a href="#menu" class="btn-p">Цэс үзэх</a>
+      <a href="#order" class="btn-o">Захиалга өгөх</a>
+    </div>
+    <div class="h-stats" id="hst">
+      <div><div class="st-n" id="cnt1">0+</div><div class="st-l">Пиццаны төрөл</div></div>
+      <div><div class="st-n">4.9★</div><div class="st-l">Үнэлгээ</div></div>
+      <div><div class="st-n" id="cnt2">0</div><div class="st-l">Мин хүргэлт</div></div>
+    </div>
+  </div>
+  <div class="hv" id="hv">
+    <div class="cwrap" id="cwrap">
+      <div class="pizza-spinner">
+        <img id="pizza-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3CCif0j3D3RsMq2DlfpCRdlxRhf/hf_20260519_120831_a78bf1ce-fc1e-44bb-b7de-c33876cfe944_min.webp" alt="BJ Пиццерия — Шинэхэн пицца">
+      </div>
+      <div class="pizza-ring-dec"></div>
+      <span class="pl" style="top:6%;left:-10%">Pepperoni</span>
+      <span class="pl" style="bottom:14%;right:-13%">Mozzarella</span>
+      <span class="pl" style="top:56%;left:-18%">Basilico</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mqs">
+  <div class="mqt">
+    <span>Шинэхэн орц</span><span class="dot"> · </span>
+    <span>Гар тогооны пицца</span><span class="dot"> · </span>
+    <span>Улаанбаатар</span><span class="dot"> · </span>
+    <span>30 мин хүргэлт</span><span class="dot"> · </span>
+    <span>450° зуух</span><span class="dot"> · </span>
+    <span>Баяржаргалын жор</span><span class="dot"> · </span>
+    <span>Шинэхэн орц</span><span class="dot"> · </span>
+    <span>Гар тогооны пицца</span><span class="dot"> · </span>
+    <span>Улаанбаатар</span><span class="dot"> · </span>
+    <span>30 мин хүргэлт</span><span class="dot"> · </span>
+    <span>450° зуух</span><span class="dot"> · </span>
+    <span>Баяржаргалын жор</span><span class="dot"> · </span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="m-hdr">
+    <div class="s-tag">Манай цэс</div>
+    <h2 class="s-ttl">Амтыг <em>мэдрээрэй</em></h2>
+    <p class="s-desc">Бүх пицца нь 450°C-ийн уламжлалт чулуун зуухаар шатаасан, зөвхөн шинэхэн орцоор бэлтгэдэг.</p>
+  </div>
+  <div class="m-tabs">
+    <button class="m-tab active" onclick="stab(this,'pz')">Пицца</button>
+    <button class="m-tab" onclick="stab(this,'sd')">Хажуу хоол</button>
+    <button class="m-tab" onclick="stab(this,'dr')">Ундаа</button>
+  </div>
+
+  <!-- 5 PIZZAS -->
+  <div class="m-panel active" id="p-pz">
+    <div class="mg">
+      <div class="mc">
+        <div class="mc-hd"><h3 class="mc-name">Маргарита</h3><span class="mc-price">₮18,500</span></div>
+        <p class="mc-desc">Классик улаан тортой, шинэхэн моцарелла бяслаг, базилик навч, чанарын оливийн тос</p>
+        <div class="sz"><button class="sz-btn on" onclick="ssz(this)">Жижиг 25см</button><button class="sz-btn" onclick="ssz(this)">Том 35см</button></div>
+      </div>
+      <div class="mc">
+        <div class="mc-hd"><h3 class="mc-name">Пепперони</h3><span class="mc-price">₮22,000</span></div>
+        <p class="mc-desc">Тослог пепперони хиам, моцарелла, тунгалаг улаан гурилан тос, орегано</p>
+        <span class="mc-tag">Хамгийн их захиалдаг</span>
+        <div class="sz"><button class="sz-btn on" onclick="ssz(this)">Жижиг 25см</button><button class="sz-btn" onclick="ssz(this)">Том 35см</button></div>
+      </div>
+      <div class="mc">
+        <div class="mc-hd"><h3 class="mc-name">Дөрвөн бяслаг</h3><span class="mc-price">₮24,500</span></div>
+        <p class="mc-desc">Горгонзола, пармезан, моцарелла, чеддер — дөрвийг нэгтгэсэн гайхалтай амт</p>
+        <div class="sz"><button class="sz-btn on" onclick="ssz(this)">Жижиг 25см</button><button class="sz-btn" onclick="ssz(this)">Том 35см</button></div>
+      </div>
+      <div class="mc">
+        <div class="mc-hd"><h3 class="mc-name">BJ Тусгай</h3><span class="mc-price">₮26,000</span></div>
+        <p class="mc-desc">Монгол адууны мах, тахианы мах, цөцгийн тос, байгалийн ногоо — Баяржаргалын онцгой найруулга</p>
+        <span class="mc-tag">Тусгай жор</span>
+        <div class="sz"><button class="sz-btn on" onclick="ssz(this)">Жижиг 25см</button><button class="sz-btn" onclick="ssz(this)">Том 35см</button></div>
+      </div>
+      <div class="mc">
+        <div class="mc-hd"><h3 class="mc-name">Прошутто</h3><span class="mc-price">₮25,500</span></div>
+        <p class="mc-desc">Италийн прошутто хиам, рукола навч, пармезан, лимоны шүүс, оливийн тос</p>
+        <div class="sz"><button class="sz-btn on" onclick="ssz(this)">Жижиг 25см</button><button class="sz-btn" onclick="ssz(this)">Том 35см</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDES -->
+  <div class="m-panel" id="p-sd">
+    <div class="mg">
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Цайрагтай талх</h3><span class="mc-price">₮8,500</span></div><p class="mc-desc">Гар гурилтай сор талхыг цайраг, сармис, цөцгийн тоснуудаар нэвтрүүлж шарсан</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Цезарь салат</h3><span class="mc-price">₮12,000</span></div><p class="mc-desc">Ромен шилбүүр, тахианы мах, крутон, пармезан, гар хийцийн Цезарь соус</p><span class="mc-tag">Хамгийн их дуртай</span></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Капрезе</h3><span class="mc-price">₮14,500</span></div><p class="mc-desc">Шинэхэн моцарелла, улаан лооль, базилик, бальзамик уксус, оливийн тос</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Минестроне шөл</h3><span class="mc-price">₮9,500</span></div><p class="mc-desc">Италийн уламжлалт ногоон шөл, лоолийн суурьтай, буурцаг, тосны гурилтай</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Карпаккьо</h3><span class="mc-price">₮15,000</span></div><p class="mc-desc">Нимгэн хэрчсэн шинэхэн үхрийн мах, рукола, каперс, пармезан, лимон</p><span class="mc-tag">Онцлог</span></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Тирамису</h3><span class="mc-price">₮10,500</span></div><p class="mc-desc">Маскарпоне бяслаг, эспрессо, ладифингер, какао — уламжлалт Италийн амттан</p><span class="mc-tag">Амттан</span></div>
+    </div>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="m-panel" id="p-dr">
+    <div class="mg">
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Италийн лимонад</h3><span class="mc-price">₮5,500</span></div><p class="mc-desc">Шинэхэн лимон, рашаан ус, чихэр — гараараа бэлтгэсэн өвөрмөц лимонад</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Эспрессо</h3><span class="mc-price">₮4,000</span></div><p class="mc-desc">Италиас импортолсон нэрт кофены холимог — хар, зузаан, гүн үнэртэй</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Капучино</h3><span class="mc-price">₮5,000</span></div><p class="mc-desc">Эспрессо, уурласан сүү, хөөс — уламжлалт Италийн өглөөний уух</p><span class="mc-tag">Хамгийн их захиалдаг</span></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Шинэхэн жүрж</h3><span class="mc-price">₮4,500</span></div><p class="mc-desc">Шинэхэн шахсан жүрж — ямар нэг нэмэлтгүй, цэвэр байгалийн шүүс</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Кола / Спрайт</h3><span class="mc-price">₮3,500</span></div><p class="mc-desc">Хүйтэн болгосон, мөстэй</p></div>
+      <div class="mc"><div class="mc-hd"><h3 class="mc-name">Улаан / Цагаан дарс</h3><span class="mc-price">₮7,500</span></div><p class="mc-desc">Италийн уламжлалт дарс — дотоодын нийлүүлэгчээс</p><span class="mc-tag">Онцлог</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="av">
+    <div class="al"></div>
+    <div class="af">
+      <svg style="position:absolute;inset:40px;opacity:.07" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <path d="M150 150 L150 18 A132 132 0 0 1 282 150 Z" fill="#C9A84C"/>
+        <circle cx="192" cy="98" r="20" fill="#7A1208"/>
+        <circle cx="224" cy="156" r="15" fill="#7A1208"/>
+        <circle cx="172" cy="60" r="13" fill="#7A1208"/>
+      </svg>
+    </div>
+    <div class="ay">BJ</div>
+  </div>
+  <div class="a-cnt">
+    <div class="s-tag">Бидний тухай</div>
+    <h2 class="s-ttl">Баяржаргалын <em>хайрын</em><br>гал дотор</h2>
+    <div class="a-q">
+      <p>«Пицца бол зүгээр л хоол биш — энэ бол хайр, хуваалцах тухай яриа.»</p>
+    </div>
+    <p class="a-txt">Өнөөдөр бид 450°C-ийн уламжлалт зуухтай, шинэхэн орцоо өдөр бүр Монголын нийлүүлэгчдээс авдаг, бүрэн гар тогооны арга замаар ажилладаг.</p>
+    <div class="a-feats">
+      <div class="a-feat"><div class="a-feat-ic">🔥</div><h4>450° зуух</h4><p>Уламжлалт чулуун зуухаар 90 секундэд болгодог</p></div>
+      <div class="a-feat"><div class="a-feat-ic">🌾</div><h4>Шинэхэн орц</h4><p>Өдөр бүр Монголын нийлүүлэгчдээс авдаг</p></div>
+      <div class="a-feat"><div class="a-feat-ic">👨‍🍳</div><h4>Гар тогооны арга</h4><p>Бүх зүйлийг гараар бэлтгэдэг</p></div>
+      <div class="a-feat"><div class="a-feat-ic">🇮🇹</div><h4>Италийн жор</h4><p>Неаполь хотын зуун жилийн нууц жор</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="ow">
+    <div class="oi">
+      <div class="s-tag">Захиалга</div>
+      <h2 class="s-ttl">Таны гэрт <em>хүргэнэ</em></h2>
+      <p class="s-desc">30–45 минутын дотор таны хаягт халуун, шинэхэн пицца хүргэнэ. Газардан идэх ширээ урьдчилан захиалах боломжтой.</p>
+      <div class="op">
+        <div class="pi"><div class="pd">🚴</div><div><h4>Хурдан хүргэлт</h4><p>Улаанбаатар хот дотор 30–45 минут</p></div></div>
+        <div class="pi"><div class="pd">📦</div><div><h4>Халуун ирдэг</h4><p>Тусгай дулаан хайрцагт хийж хүргэдэг</p></div></div>
+        <div class="pi"><div class="pd">💳</div><div><h4>Карт болон бэлэн мөнгө</h4><p>Төлбөрийн аргаа өөрөө сонгоно уу</p></div></div>
+      </div>
+    </div>
+    <div class="ofc">
+      <h3 class="f-ttl">Захиалга өгөх</h3>
+      <p class="f-sub">Маягтыг бөглөөд бид тантай холбогдоно</p>
+      <form id="of" onsubmit="hs(event)">
+        <div class="fr">
+          <div class="fg"><label>Нэр</label><input type="text" placeholder="Таны нэр" required></div>
+          <div class="fg"><label>Утас</label><input type="tel" placeholder="+976 ···· ····" required></div>
+        </div>
+        <div class="fg">
+          <label>Захиалгын төрөл</label>
+          <select id="ot" onchange="tog()">
+            <option value="">Сонгоно уу</option>
+            <option value="d">Хүргэлт</option>
+            <option value="p">Өөрөө авах</option>
+            <option value="i">Газардан идэх</option>
+          </select>
+        </div>
+        <div class="fg" id="ag" style="display:none"><label>Хаяг</label><input type="text" placeholder="Таны хаяг"></div>
+        <div class="fr">
+          <div class="fg"><label>Огноо</label><input type="date"></div>
+          <div class="fg"><label>Цаг</label><input type="time"></div>
+        </div>
+        <div class="fg"><label>Тэмдэглэл</label><textarea placeholder="Тусгай хүсэлт..."></textarea></div>
+        <button type="submit" class="sub-btn">Захиалга илгээх</button>
+      </form>
+      <div id="ok" style="display:none;text-align:center;padding:2.5rem 0">
+        <div style="font-size:2rem;margin-bottom:1rem;color:var(--gold)">✓</div>
+        <h4 style="font-family:var(--fd);font-size:1.6rem;color:var(--txt);margin-bottom:.5rem">Захиалга хүлээн авлаа!</h4>
+        <p style="font-size:.82rem;color:var(--txt2);line-height:1.8">Бид тантай удахгүй холбогдоно.<br>Хүлээлтийн хугацаа: 30–45 минут.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-tag">Холбоо барих</div>
+  <h2 class="s-ttl">Биднийг <em>олоорой</em></h2>
+  <div class="cg">
+    <div class="cm">
+      <h3>BJ Пиццерия<br>Улаанбаатар</h3>
+      <p class="c-addr">Сүхбаатар дүүрэг, 1-р хороо<br>Энхтайваны өргөн чөлөө 15<br>Улаанбаатар хот, Монгол Улс</p>
+      <a href="tel:+97685755722" class="c-ph">8575-5722</a>
+      <a href="mailto:info@bj-pizza.mn" class="c-em">info@bj-pizza.mn</a>
+    </div>
+    <div class="cb">
+      <h4>Ажлын цаг</h4>
+      <ul class="hl">
+        <li><span class="day">Даваа — Пүрэв</span><span>11:00 — 22:00</span></li>
+        <li><span class="day">Баасан</span><span>11:00 — 23:00</span></li>
+        <li><span class="day">Бямба</span><span>10:00 — 23:00</span></li>
+        <li><span class="day">Ням</span><span>10:00 — 22:00</span></li>
+      </ul>
+    </div>
+    <div class="cb">
+      <h4>Холбоо барих</h4>
+      <ul class="hl">
+        <li><span class="day">Утас</span><span>8575-5722</span></li>
+        <li><span class="day">WhatsApp</span><span>8575-5722</span></li>
+        <li><span class="day">Facebook</span><span>@BJPizzaMN</span></li>
+        <li><span class="day">Instagram</span><span>@bj.pizza.mn</span></li>
+      </ul>
+    </div>
+    <div class="mp"><div class="mp-dot"></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fb-brand">BJ<span>●</span></div>
+      <div class="fb-tag">Баяржаргалын пиццерия — Улаанбаатарт</div>
+    </div>
+    <div class="fl">
+      <h5>Холбоос</h5>
+      <a href="#menu">Цэс</a>
+      <a href="#about">Бидний тухай</a>
+      <a href="#order">Захиалга</a>
+      <a href="#contact">Холбоо барих</a>
+    </div>
+    <div class="fs">
+      <h5>Сошиал медиа</h5>
+      <div class="sl">
+        <a href="#" class="sla" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="sla" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" style="stroke:var(--txt2);stroke-width:2">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" style="fill:var(--txt2);stroke:none"/>
+          </svg>
+        </a>
+        <a href="#" class="sla" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98" fill="#070707"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="fb-bot">
+    <p class="fb-copy">© 2025 BJ Пиццерия. Бүх эрх хамгаалагдсан.</p>
+    <div class="fb-bls">
+      <a href="#">Нууцлалын бодлого</a>
+      <a href="#">Үйлчилгээний нөхцөл</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+
+<script>
+/* ════════════════════════════════════════
+   PIZZA PARALLAX — smooth mouse tilt
+════════════════════════════════════════ */
+(function() {
+  const wrap = document.getElementById('cwrap');
+  if (!wrap) return;
+  let mx = 0, my = 0, cx = 0, cy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth  - 0.5) * 28;
+    my = (e.clientY / window.innerHeight - 0.5) * 18;
+  });
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    cx += (mx - cx) * 0.06;
+    cy += (my - cy) * 0.06;
+    // Perspective tilt — rotate the whole wrap around X/Y axes
+    wrap.style.transform =
+      `perspective(900px) rotateY(${cx}deg) rotateX(${-cy}deg)`;
+  })();
+})();
+
+/* ════════════════════════════════════════
+   GSAP ANIMATIONS
+════════════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+/* Hero entrance sequence */
+window.addEventListener('load', () => {
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('#hbd', { opacity: 1, y: 0, duration: 0.9, delay: 0.3 })
+    .to('#htt', { opacity: 1, y: 0, duration: 1.1 }, '-=0.65')
+    .to('#hsu', { opacity: 1, y: 0, duration: 0.9 }, '-=0.75')
+    .to('#hac', { opacity: 1, y: 0, duration: 0.85 }, '-=0.7')
+    .to('#hst', { opacity: 1, y: 0, duration: 0.85 }, '-=0.7');
+
+  /* Stat counters */
+  gsap.to({ v: 0 }, { v: 18, duration: 2.2, delay: 1.6, ease: 'power2.out',
+    onUpdate: function() { document.getElementById('cnt1').textContent = Math.ceil(this.targets()[0].v) + '+'; }
+  });
+  gsap.to({ v: 0 }, { v: 30, duration: 2.0, delay: 1.8, ease: 'power2.out',
+    onUpdate: function() { document.getElementById('cnt2').textContent = Math.ceil(this.targets()[0].v); }
+  });
+});
+
+/* Scroll reveals */
+function sr(target, props, triggerEl) {
+  gsap.from(target, { scrollTrigger: { trigger: triggerEl || target, start: 'top 82%' }, ...props });
+}
+
+/* Menu */
+sr('#menu .m-hdr .s-tag', { x: -18, opacity: 0, duration: 0.8 }, '#menu');
+sr('#menu .s-ttl', { y: 28, opacity: 0, duration: 1 }, '#menu');
+sr('#menu .s-desc', { y: 18, opacity: 0, duration: 0.8, delay: 0.15 }, '#menu');
+gsap.from('#menu .mc', {
+  scrollTrigger: { trigger: '.mg', start: 'top 80%' },
+  y: 32, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out'
+});
+
+/* About */
+sr('#about .s-tag', { x: -18, opacity: 0, duration: 0.8 }, '#about');
+sr('#about .s-ttl', { y: 28, opacity: 0, duration: 1 }, '#about');
+gsap.from('.a-txt', { scrollTrigger: { trigger: '#about', start: 'top 78%' }, y: 22, opacity: 0, duration: 0.9, stagger: 0.18, ease: 'power2.out' });
+gsap.from('.a-q', { scrollTrigger: { trigger: '.a-q', start: 'top 85%' }, x: -22, opacity: 0, duration: 1, ease: 'power3.out' });
+gsap.from('.a-feat', { scrollTrigger: { trigger: '.a-feats', start: 'top 88%' }, y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+
+/* Order */
+sr('#order .s-tag', { x: -18, opacity: 0, duration: 0.8 }, '#order');
+sr('#order .s-ttl', { y: 28, opacity: 0, duration: 1 }, '#order');
+gsap.from('.pi', { scrollTrigger: { trigger: '.op', start: 'top 85%' }, x: -22, opacity: 0, duration: 0.7, stagger: 0.13, ease: 'power2.out' });
+gsap.from('.ofc', { scrollTrigger: { trigger: '#order', start: 'top 75%' }, y: 30, opacity: 0, duration: 0.9, ease: 'power2.out' });
+
+/* Contact */
+sr('#contact .s-tag', { x: -18, opacity: 0, duration: 0.8 }, '#contact');
+sr('#contact .s-ttl', { y: 28, opacity: 0, duration: 1 }, '#contact');
+gsap.from('#contact .cm, #contact .cb', {
+  scrollTrigger: { trigger: '.cg', start: 'top 82%' },
+  y: 25, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out'
+});
+
+/* Footer */
+gsap.from('.ft > *', { scrollTrigger: { trigger: 'footer', start: 'top 92%' }, y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' });
+
+/* ════════════════════════════════════════
+   UTILITY FUNCTIONS
+════════════════════════════════════════ */
+/* Nav */
+const nb = document.getElementById('nb');
+window.addEventListener('scroll', () => nb.classList.toggle('sc', scrollY > 60));
+
+/* Hamburger */
+document.getElementById('hbg').onclick = () => document.getElementById('mn').classList.add('open');
+document.getElementById('mnx').onclick = cm;
+function cm() { document.getElementById('mn').classList.remove('open'); }
+
+/* Menu tabs */
+function stab(btn, id) {
+  document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.m-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('p-' + id).classList.add('active');
+  gsap.from('#p-' + id + ' .mc', { y: 22, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' });
+}
+
+/* Size buttons */
+function ssz(btn) {
+  btn.closest('.sz').querySelectorAll('.sz-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* Order type */
+function tog() {
+  document.getElementById('ag').style.display = document.getElementById('ot').value === 'd' ? 'block' : 'none';
+}
+
+/* ── Firebase config — admin.html-тэй ижил утгыг оруулна уу ── */
+const firebaseConfig = {
+  apiKey:            "AIzaSyDrYzmwG-LzwqUmomb-GeDpGiF4rCGEVEE",
+  authDomain:        "bj-pizzeria.firebaseapp.com",
+  databaseURL:       "https://bj-pizzeria-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "bj-pizzeria",
+  storageBucket:     "bj-pizzeria.firebasestorage.app",
+  messagingSenderId: "40964753700",
+  appId:             "1:40964753700:web:dd8672848d90d0b4284bb1"
+};
+
+const _fbReady = (function() {
+  try {
+    if (!firebaseConfig.apiKey.startsWith('YOUR_')) {
+      firebase.initializeApp(firebaseConfig);
+      return firebase.database().ref('orders');
+    }
+  } catch(e) {}
+  return null;
+})();
+
+/* Form submit */
+function hs(e) {
+  e.preventDefault();
+  const form  = e.target;
+  const name  = form.querySelector('input[type=text]').value.trim();
+  const phone = form.querySelector('input[type=tel]').value.trim();
+  const type  = document.getElementById('ot').value;
+  const addr  = document.getElementById('ag').querySelector('input').value.trim();
+  const date  = form.querySelector('input[type=date]').value;
+  const time  = form.querySelector('input[type=time]').value;
+  const notes = form.querySelector('textarea').value.trim();
+
+  const order = { id: Date.now(), ts: Date.now(), status: 'new', name, phone, type, address: addr, date, time, notes };
+
+  if (_fbReady) {
+    _fbReady.push(order);
+  } else {
+    // Fallback: localStorage (same device only)
+    const orders = JSON.parse(localStorage.getItem('bj_orders') || '[]');
+    orders.push(order);
+    localStorage.setItem('bj_orders', JSON.stringify(orders));
+  }
+
+  gsap.to('#of', { opacity: 0, y: -12, duration: 0.4, ease: 'power2.in', onComplete: () => {
+    document.getElementById('of').style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+    gsap.from('#ok', { opacity: 0, y: 12, duration: 0.55, ease: 'power2.out' });
+  }});
+}
+</script>
+</body>
+</html>
